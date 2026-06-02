@@ -1,6 +1,12 @@
 import pygame
 from snake import Snake
+from food import Food
 pygame.init()
+
+snake = Snake()
+food = Food()
+
+
 
 clock = pygame.time.Clock()
 
@@ -9,7 +15,7 @@ HEIGHT = 400
 
 screen = pygame.display.set_mode((WIDTH, HEIGHT))
 pygame.display.set_caption("Snake Game")
-snake = Snake()
+
 
 running = True
 
@@ -42,11 +48,21 @@ while running:
 
     snake.move()
 
+    if snake.x == food.x and snake.y == food.y:
+        food = Food()
+
     screen.fill((0, 0, 0))
+
     pygame.draw.rect(
         screen,
         (0, 255, 0),
         (snake.x, snake.y, snake.size, snake.size)
+    )
+
+    pygame.draw.rect(
+        screen,
+        (255, 0, 0),
+        (food.x, food.y, food.size, food.size)
     )
 
     pygame.display.update()
