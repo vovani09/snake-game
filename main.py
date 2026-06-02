@@ -18,8 +18,27 @@ while running:
     clock.tick(10)
 
     for event in pygame.event.get():
+
         if event.type == pygame.QUIT:
             running = False
+
+        if event.type == pygame.KEYDOWN:
+
+            if event.key == pygame.K_UP:
+                snake.dx = 0
+                snake.dy = -20
+
+            elif event.key == pygame.K_DOWN:
+                snake.dx = 0
+                snake.dy = 20
+
+            elif event.key == pygame.K_LEFT:
+                snake.dx = -20
+                snake.dy = 0
+
+            elif event.key == pygame.K_RIGHT:
+                snake.dx = 20
+                snake.dy = 0
 
     snake.move()
 
