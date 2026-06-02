@@ -6,9 +6,10 @@ pygame.init()
 snake = Snake()
 food = Food()
 
-
+score = 0
 
 clock = pygame.time.Clock()
+font = pygame.font.SysFont(None, 36)
 
 WIDTH = 600
 HEIGHT = 400
@@ -50,6 +51,7 @@ while running:
 
     if snake.x == food.x and snake.y == food.y:
         food = Food()
+        score += 1
 
     screen.fill((0, 0, 0))
 
@@ -64,6 +66,9 @@ while running:
         (255, 0, 0),
         (food.x, food.y, food.size, food.size)
     )
+
+    score_text = font.render(f"Score: {score}", True, (255, 255, 255))
+    screen.blit(score_text, (10, 10))
 
     pygame.display.update()
 
