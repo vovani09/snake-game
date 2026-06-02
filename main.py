@@ -2,6 +2,8 @@ import pygame
 from snake import Snake
 pygame.init()
 
+clock = pygame.time.Clock()
+
 WIDTH = 600
 HEIGHT = 400
 
@@ -13,9 +15,13 @@ running = True
 
 while running:
 
+    clock.tick(10)
+
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             running = False
+
+    snake.move()
 
     screen.fill((0, 0, 0))
     pygame.draw.rect(
